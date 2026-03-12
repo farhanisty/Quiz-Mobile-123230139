@@ -2,10 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:kuis_139/model/post.dart';
 import 'package:kuis_139/pages/post_detail_page.dart';
 
-class PostCardComponent extends StatelessWidget{
+class PostCardComponent extends StatefulWidget{
   final Post post;
   const PostCardComponent({super.key, required this.post});
-  
+
+  @override
+  State<PostCardComponent> createState() => _PostCardComponentState();
+}
+
+class _PostCardComponentState extends State<PostCardComponent> {
   @override
   Widget build(BuildContext context) {
     return Card(    
@@ -17,19 +22,19 @@ class PostCardComponent extends StatelessWidget{
               onTap: () { 
                 Navigator.push(context, MaterialPageRoute(builder: 
                   (context) {
-                    return PostDetailPage(post: post);
+                    return PostDetailPage(post: widget.post);
                   }
                 ));
               },
               child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(post.username),
+                Text(widget.post.username),
                 SizedBox(height: 8,),
                 AspectRatio(
                   aspectRatio: 16/9,
                   child: Image.network(
-                    post.imageUrl,
+                    widget.post.imageUrl,
                     fit: BoxFit.cover,
                     loadingBuilder: (context, child, loadingProgress) {
                       if(loadingProgress == null) {
@@ -43,11 +48,11 @@ class PostCardComponent extends StatelessWidget{
                   )
                 ),
                 SizedBox(height: 8,),
-                Text(post.title,
+                Text(widget.post.title,
                 style: TextStyle(
                   fontWeight: FontWeight.bold
                 ),),
-                Text(post.content),
+                Text(widget.post.content),
                 SizedBox(height: 8,),
                 
               ],
@@ -59,11 +64,31 @@ class PostCardComponent extends StatelessWidget{
                     Row(
                       spacing: 16,
                       children: [
-                        OutlinedButton(onPressed: () {}, child: Row(children: [Icon(Icons.arrow_upward),Text("Upvote")],)),
-                        OutlinedButton(onPressed: () {}, child: Row(children: [Icon(Icons.arrow_downward),Text("Downvote")],)),
+                        OutlinedButton(onPressed: () { 
+                          setState(() {
+                            if(!widget.post.isUpvotes) {
+                              widget.post.upvotes += 1;
+                              widget.post.isUpvotes = true;
+                            }
+                          }); 
+                        },child: Row(children: [Icon(Icons.arrow_upward, color: widget.post.isUpvotes ? Colors.orange : Colors.black,),Text(widget.post.upvotes.toString(), style: TextStyle(color: widget.post.isUpvotes ? Colors.orange : Colors.black))],)),
+                        OutlinedButton(onPressed: () {
+                          setState(() {
+                            if(!widget.post.isDownvotes) {
+                              widget.post.downvotes += 1;
+                              widget.post.isDownvotes = true;
+                            }
+                          }); 
+                        },child: Row(children: [Icon(Icons.arrow_downward, color: widget.post.isDownvotes ? Colors.blue : Colors.black,),Text(widget.post.downvotes.toString(), style: TextStyle(color: widget.post.isDownvotes ? Colors.blue : Colors.black))],)),
                       ],
                     ),
-                    IconButton(onPressed: () {}, icon: Icon(Icons.chat)),
+                    IconButton(onPressed: () {
+                      Navigator.push(context, MaterialPageRoute(builder: 
+                        (context) {
+                          return PostDetailPage(post: widget.post);
+                        }
+                      ));
+                    }, icon: Icon(Icons.chat)),
                   ],
                 )
           ],
@@ -71,5 +96,4 @@ class PostCardComponent extends StatelessWidget{
       )
     );
   }
-  
 }

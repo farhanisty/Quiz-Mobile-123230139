@@ -20,7 +20,6 @@ class PostDetailPage extends StatelessWidget{
         ),
       ),
       body: SafeArea(
-        child: SingleChildScrollView(
           child: Container(
             padding: EdgeInsets.symmetric(horizontal: 12),
             child: Column(
@@ -55,6 +54,19 @@ class PostDetailPage extends StatelessWidget{
                 Container(height: 1, width: double.infinity, color: Colors.grey,),
                 SizedBox(height: 12,),
                 Text("komentar", style: TextStyle(fontWeight: FontWeight.bold)),
+                Expanded(
+                  child: ListView.separated(
+                        itemBuilder: (context, index) {
+                          return Text(post.comments[index]);
+                        }, 
+                        separatorBuilder: (context, index) {
+                          return SizedBox(
+                            height: 8
+                          );
+                        }, 
+                        itemCount: post.comments.length
+                    )
+                )
                 // Column(
                 //   children: [
                 //     Expanded(
@@ -74,7 +86,6 @@ class PostDetailPage extends StatelessWidget{
               ],
             ),
           ),
-        )
       ),
     );
   }
