@@ -67,6 +67,10 @@ class _PostCardComponentState extends State<PostCardComponent> {
                         OutlinedButton(onPressed: () { 
                           setState(() {
                             if(!widget.post.isUpvotes) {
+                              if(widget.post.isDownvotes) {
+                                widget.post.downvotes -= 1;
+                                widget.post.isDownvotes = false;
+                              }
                               widget.post.upvotes += 1;
                               widget.post.isUpvotes = true;
                             }
@@ -74,10 +78,16 @@ class _PostCardComponentState extends State<PostCardComponent> {
                         },child: Row(children: [Icon(Icons.arrow_upward, color: widget.post.isUpvotes ? Colors.orange : Colors.black,),Text(widget.post.upvotes.toString(), style: TextStyle(color: widget.post.isUpvotes ? Colors.orange : Colors.black))],)),
                         OutlinedButton(onPressed: () {
                           setState(() {
-                            if(!widget.post.isDownvotes) {
-                              widget.post.downvotes += 1;
-                              widget.post.isDownvotes = true;
-                            }
+                              if(!widget.post.isDownvotes) {
+                                if(widget.post.isUpvotes) {
+                                  widget.post.upvotes -= 1;
+                                  widget.post.isUpvotes = false;
+                                }
+
+                                widget.post.downvotes += 1;
+                                  widget.post.isDownvotes = true;
+                                
+                              }
                           }); 
                         },child: Row(children: [Icon(Icons.arrow_downward, color: widget.post.isDownvotes ? Colors.blue : Colors.black,),Text(widget.post.downvotes.toString(), style: TextStyle(color: widget.post.isDownvotes ? Colors.blue : Colors.black))],)),
                       ],
